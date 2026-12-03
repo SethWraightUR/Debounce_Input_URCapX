@@ -1,0 +1,39 @@
+# Dependencies (root and frontend)
+node_modules/
+
+# Build output (the .urcapx is attached to GitHub Releases instead of committed)
+dist/
+target/
+*.urcapx
+
+# Angular build cache and test coverage
+.angular/
+coverage/
+/tmp
+/out-tsc
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+testem.log
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# Profiling
+chrome-profiler-events*.json
+speed-measure-plugin*.json
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+metadata:
+  vendorID: "com.universal-robots"
+  urcapID: "input_debouncer"
+  vendorName: "Universal Robots"
+  urcapName: "Input Debouncer"
+  version: 1.0.0
+artifacts:
+  webArchives:
+  - id: "input_debouncer-frontend"
+    folder: "input_debouncer-frontend"
+  

@@ -1,0 +1,47 @@
+<section class="sidebar">
+    <h3 class="title">{{ 'presenter.input-debouncer-sidebar.title' | translate }}</h3>
+
+    <!--
+        Always present, and only made invisible while the program runs, so the table below does not move.
+        Visibility is an inline style because PolyScope X's page styles also reach this component and a class
+        named like "hidden" can be given display: none there, which would take the space away again.
+    -->
+    <p
+        class="not-running"
+        data-testid="not-running"
+        [style.visibility]="programRunning === false ? 'visible' : 'hidden'"
+        [attr.aria-hidden]="programRunning !== false"
+    >
+        {{ 'presenter.input-debouncer-sidebar.not-running' | translate }}
+    </p>
+
+    @if (rows.length === 0) {
+        <p class="empty" data-testid="no-inputs">{{ 'presenter.input-debouncer-sidebar.no-inputs' | translate }}</p>
+    } @else {
+        <div class="status-table" role="table">
+            <div class="status-row header" role="row">
+                <span role="columnheader">{{ 'presenter.input-debouncer-sidebar.columns.input' | translate }}</span>
+                <span role="columnheader">{{ 'presenter.input-debouncer-sidebar.columns.actual' | translate }}</span>
+                <span role="columnheader">{{ 'presenter.input-debouncer-sidebar.columns.debounced' | translate }}</span>
+            </div>
+            @for (row of rows; track row.key) {
+                <div class="status-row" role="row" data-testid="status-row">
+                    <span class="input-cell" role="cell">
+                        <span class="signal-name" data-testid="signal-name">{{ row.signalName }}</span>
+                        <span class="variable-name" data-testid="variable-name">{{ row.variableName }}</span>
+                    </span>
+                    <span role="cell">
+                        <span class="state" data-testid="actual-state" [attr.data-state]="stateKey(row.actual)">
+                            {{ 'presenter.input-debouncer-sidebar.states.' + stateKey(row.actual) | translate }}
+                        </span>
+                    </span>
+                    <span role="cell">
+                        <span class="state" data-testid="debounced-state" [attr.data-state]="stateKey(row.debounced)">
+                            {{ 'presenter.input-debouncer-sidebar.states.' + stateKey(row.debounced) | translate }}
+                        </span>
+                    </span>
+                </div>
+            }
+        </div>
+    }
+</section>

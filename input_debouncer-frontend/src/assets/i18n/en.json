@@ -1,0 +1,67 @@
+{
+    "application": {
+        "nodes": {
+            "com-universal-robots-input-debouncer-input-debouncer-application-node": {
+                "title": "Input Debouncer",
+                "supportiveText": "Create variables holding debounced versions of digital inputs"
+            }
+        }
+    },
+    "presenter": {
+        "input-debouncer": {
+            "title": "Debounced Inputs:",
+            "help": "Help",
+            "instructions": {
+                "select": "Check \"Debounce\" for every input you want debounced. A boolean variable representing the debounced input is created for each one and can be used in any program.",
+                "rename": "You may optionally rename these variables in the \"Variable name\" field.",
+                "time": "Inputs are debounced using a timer-based algorithm: a variable only changes state after its input has been steady for the debounce time.",
+                "sidebar": "The debounced inputs can be monitored in the \"Debounce Monitor\" sidebar. Activate it in Application > Sidebar to do so."
+            },
+            "columns": {
+                "input": "Input",
+                "debounce": "Debounce",
+                "variable": "Variable name",
+                "time": "Time (s)"
+            },
+            "filter": {
+                "label": "Show inputs from",
+                "all": "All sources"
+            },
+            "sources": {
+                "control-box-digital": "Control Box - Digital I/O",
+                "control-box-configurable": "Control Box - Configurable I/O"
+            },
+            "unavailable-signals": "Unavailable inputs",
+            "no-signals": "No digital inputs are available.",
+            "no-sources-selected": "No sources selected. Tick a source above to show its inputs.",
+            "errors": {
+                "name-empty": "Variable name cannot be empty",
+                "name-too-long": "Variable name is too long",
+                "name-invalid": "Variable name must start with a letter and contain only letters, digits and underscores",
+                "name-in-use": "Variable name is already in use",
+                "time-not-a-number": "Time must be a number",
+                "time-negative": "Time cannot be negative"
+            }
+        },
+        "input-debouncer-sidebar": {
+            "title": "Debounced Input Status",
+            "not-running": "Only available while program is running",
+            "no-inputs": "No inputs are being debounced. Check \"Debounce\" for an input in the Input Debouncer application node.",
+            "columns": {
+                "input": "Input",
+                "actual": "Actual",
+                "debounced": "Debounced"
+            },
+            "states": {
+                "on": "High",
+                "off": "Low",
+                "unknown": "-"
+            }
+        }
+    },
+    "sidebar-items": {
+        "com-universal-robots-input-debouncer-input-debouncer-sidebar": {
+            "title": "Debounce Monitor"
+        }
+    }
+}

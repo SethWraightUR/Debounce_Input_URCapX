@@ -1,0 +1,23 @@
+{
+  "applicationNodes": [
+    {
+      "translationPath": "assets/i18n/",
+      "behaviorURI": "input-debouncer-application-node.worker.js",
+      "presenterURI": "main.js",
+      "componentTagName": "com-universal-robots-input-debouncer-input-debouncer-application-node"
+    }
+  ],
+  "programNodes": [],
+  "smartSkills": [],
+  "sidebarItems": [
+    {
+      "name": "com-universal-robots-input-debouncer-input-debouncer-sidebar",
+      "iconURI": "assets/icons/input_debouncer.svg",
+      "presenterURI": "main.js",
+      "componentTagName": "com-universal-robots-input-debouncer-input-debouncer-sidebar",
+      "behaviorURI": "input-debouncer-sidebar.worker.js",
+      "translationPath": "assets/i18n/"
+    }
+  ],
+  "operatorScreens": []
+}

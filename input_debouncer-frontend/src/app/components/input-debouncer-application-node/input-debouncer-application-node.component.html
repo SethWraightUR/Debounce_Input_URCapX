@@ -1,0 +1,107 @@
+@if (applicationNode) {
+    <div class="component">
+        <section class="section header">
+            <h3>{{ 'presenter.input-debouncer.title' | translate }}</h3>
+            <ur-button
+                type="filled"
+                class="help-button"
+                data-testid="help-button"
+                [active]="showInstructions"
+                [attr.aria-label]="'presenter.input-debouncer.help' | translate"
+                [attr.aria-expanded]="showInstructions"
+                (handleClick)="toggleInstructions()"
+            >
+                ?
+            </ur-button>
+        </section>
+
+        @if (showInstructions) {
+            <section class="section instructions" data-testid="instructions">
+                <p>{{ 'presenter.input-debouncer.instructions.select' | translate }}</p>
+                <p>{{ 'presenter.input-debouncer.instructions.rename' | translate }}</p>
+                <p>{{ 'presenter.input-debouncer.instructions.time' | translate }}</p>
+                <p>{{ 'presenter.input-debouncer.instructions.sidebar' | translate }}</p>
+            </section>
+        }
+
+        @if (sections.length === 0) {
+            <p class="section" data-testid="no-signals">{{ 'presenter.input-debouncer.no-signals' | translate }}</p>
+        }
+
+        @if (sections.length > 1) {
+            <section
+                class="section filter"
+                role="group"
+                data-testid="source-filter"
+                [attr.aria-label]="'presenter.input-debouncer.filter.label' | translate"
+            >
+                <p class="filter-label">{{ 'presenter.input-debouncer.filter.label' | translate }}</p>
+                <div class="filter-options">
+                    <ur-checkbox
+                        data-testid="source-filter-all"
+                        [label]="'presenter.input-debouncer.filter.all' | translate"
+                        [checked]="allSourcesShown"
+                        (handleChange)="onAllSourcesToggle()"
+                    ></ur-checkbox>
+                    @for (section of sections; track section.key) {
+                        <ur-checkbox
+                            data-testid="source-filter-option"
+                            [label]="section.title"
+                            [checked]="isSourceShown(section)"
+                            (handleChange)="onSourceToggle(section, $event)"
+                        ></ur-checkbox>
+                    }
+                </div>
+            </section>
+        }
+
+        @if (sections.length > 0 && visibleSections.length === 0) {
+            <p class="section" data-testid="no-sources-selected">{{ 'presenter.input-debouncer.no-sources-selected' | translate }}</p>
+        }
+
+        @for (section of visibleSections; track section.key) {
+            <section class="section" data-testid="source-section">
+                <h4>{{ section.title }}</h4>
+                <div class="input-table" role="table">
+                    <div class="input-row header" role="row">
+                        <span role="columnheader">{{ 'presenter.input-debouncer.columns.input' | translate }}</span>
+                        <span role="columnheader">{{ 'presenter.input-debouncer.columns.debounce' | translate }}</span>
+                        <span role="columnheader">{{ 'presenter.input-debouncer.columns.variable' | translate }}</span>
+                        <span role="columnheader">{{ 'presenter.input-debouncer.columns.time' | translate }}</span>
+                    </div>
+                    @for (row of section.rows; track row.key) {
+                        <div class="input-row" role="row" data-testid="signal-row">
+                            <span class="signal-name" role="cell">{{ row.signalName }}</span>
+                            <span role="cell">
+                                <ur-checkbox
+                                    [checked]="!!row.input?.enabled"
+                                    [disabled]="isPending(row)"
+                                    (handleChange)="onToggle(row, $event)"
+                                ></ur-checkbox>
+                            </span>
+                            <span role="cell">
+                                <ur-input
+                                    [value]="variableNameOf(row)"
+                                    [validators]="nameValidatorsFor(row)"
+                                    [disabled]="isPending(row)"
+                                    (valueChanged)="onNameDraft(row, $event)"
+                                    (blurred)="onNameCommit(row)"
+                                ></ur-input>
+                            </span>
+                            <span role="cell">
+                                <ur-input
+                                    keyboardLayout="numeric-free-positive"
+                                    [value]="debounceTimeOf(row)"
+                                    [validators]="timeValidators"
+                                    [disabled]="isPending(row)"
+                                    (valueChanged)="onTimeDraft(row, $event)"
+                                    (blurred)="onTimeCommit(row)"
+                                ></ur-input>
+                            </span>
+                        </div>
+                    }
+                </div>
+            </section>
+        }
+    </div>
+}

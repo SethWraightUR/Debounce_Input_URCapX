@@ -1,0 +1,89 @@
+@import '../../../styles.scss';
+
+:host {
+    display: block;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    padding: var(--spacing-03) 0;
+
+    .title {
+        margin: 0;
+        padding: var(--spacing-03) var(--spacing-05);
+        font: var(--font-title-medium);
+    }
+
+    // Shown while the program is not running, when the debounced states are not available. When it is hidden
+    // (see the template) it still takes up its space, so the table below stays where it is.
+    .not-running {
+        margin: 0;
+        padding: var(--spacing-03) var(--spacing-05);
+        color: var(--color-font-error);
+    }
+
+    .empty {
+        margin: 0;
+        padding: var(--spacing-03) var(--spacing-05);
+        color: var(--color-font-secondary);
+    }
+}
+
+.status-table {
+    display: flex;
+    flex-direction: column;
+}
+
+// Input name on the left, then one narrow column for each state.
+.status-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem 4.5rem;
+    align-items: center;
+    gap: var(--spacing-03);
+    padding: var(--spacing-03) var(--spacing-05);
+
+    &:nth-child(even) {
+        background-color: var(--color-background-level-04);
+    }
+
+    &.header {
+        font-weight: bold;
+        background-color: var(--color-background-level-04);
+    }
+}
+
+.input-cell {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+
+    .signal-name {
+        overflow-wrap: anywhere;
+    }
+
+    .variable-name {
+        overflow-wrap: anywhere;
+        font: var(--font-body-small);
+        color: var(--color-font-secondary);
+    }
+}
+
+// A small pill showing on, off or unknown.
+.state {
+    display: inline-block;
+    min-width: 3.5rem;
+    padding: var(--spacing-01) var(--spacing-02);
+    border-radius: var(--spacing-02);
+    text-align: center;
+    background-color: var(--color-background-interactive-tag-neutral);
+    color: var(--color-font-primary);
+
+    &[data-state='on'] {
+        background-color: var(--color-background-interactive-tag-positive);
+    }
+
+    &[data-state='unknown'] {
+        color: var(--color-font-secondary);
+    }
+}

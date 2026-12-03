@@ -1,0 +1,89 @@
+@import '../../../styles.scss';
+
+:host {
+  display: block;
+  box-sizing: border-box;
+  min-height: 0;
+  // The application page clips overflow, so this presenter must stay inside the space
+  // under the 64px contribution title and scroll its own content.
+  max-height: calc(var(--content-height) - var(--spacing-05) - 64px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.component {
+  .section {
+    padding: 0.5rem 0.5rem 1rem;
+  }
+
+  // Checkboxes for the sources, wrapping onto new lines when the panel is narrow.
+  .filter {
+    .filter-label {
+      margin: 0 0 var(--spacing-03);
+      font: var(--font-label-semibold);
+    }
+
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-02) var(--spacing-06);
+    }
+  }
+
+  // Title on the left, help button pinned to the top right.
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-03);
+    padding-bottom: 0;
+
+    // The title and the help button share the same title font so they read as one line.
+    h3 {
+      margin: 0;
+      font: var(--font-title-medium);
+    }
+  }
+
+  // A standard filled (secondary) ur-button. ur-button styles its inner <button> and label,
+  // so those rules must reach into the component's children with ::ng-deep.
+  .help-button {
+    flex-shrink: 0;
+
+    ::ng-deep .ur-button {
+      // Same font as the "Debounced Inputs:" title, and narrower than the default 88px minimum width.
+      font: var(--font-title-medium);
+      min-width: 2.5rem;
+    }
+  }
+
+  .instructions p {
+    margin: 0 0 var(--spacing-03);
+  }
+
+  .input-table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) 6rem minmax(12rem, 2fr) minmax(8rem, 1fr);
+    align-items: center;
+    gap: var(--spacing-03);
+    padding: var(--spacing-02) var(--spacing-03);
+
+    &:nth-child(even) {
+      background-color: var(--color-background-secondary, rgba(0, 0, 0, 0.04));
+    }
+
+    &.header {
+      font-weight: bold;
+    }
+  }
+
+  .signal-name {
+    overflow-wrap: anywhere;
+  }
+}
